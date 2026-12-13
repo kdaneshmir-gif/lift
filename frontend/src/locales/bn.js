@@ -1919,6 +1919,7 @@ export default {
   'Play even on silent': 'সাইলেন্টেও বাজান',
   'Vibrate on silent too': 'সাইলেন্টেও ভাইব্রেট করুন',
   'Flash the screen': 'স্ক্রিন ঝলকান',
+  'Keep reminding me': 'বারবার মনে করিয়ে দিন',
   'Version': 'সংস্করণ',
   'Source code': 'সোর্স কোড',
   '{0} rest': '{0} বিশ্রাম',

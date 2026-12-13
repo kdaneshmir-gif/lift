@@ -587,6 +587,12 @@ export default function Settings({ page = null, find = null, via = null }) {
               is not an improvement for everyone: louder is a cost with headphones or in a quiet
               room, and some want a sound that feels like theirs (#306). The chime by default; the
               sheet plays each one as you tap it (restSoundSheet). */}
+          {/* The end sound once is easy to miss between sets; this repeats it (lowering music on
+              iPhone each time) until you dismiss the rest or log the next set (store/useUI.js). */}
+          {S.sound && <Row icon="speaker" iconTint="var(--pink)" title={t('Keep reminding me')}
+            subtitle={t('Repeat the sound every few seconds until you dismiss the rest or log your next set.')}>
+            <Switch checked={!!S.restNag} onChange={v => update(s => { s.restNag = v })} />
+          </Row>}
           {S.sound && <Row icon="speaker" iconTint="var(--pink)" title={t('Sound')} value={t(REST_SOUND_LABEL[restSoundOf(S)])}
             accessory="chevron" onClick={restSoundSheet} />}
           {/* iOS only (WebKit's audio-session API, iOS 17+): with it off the ring/silent switch

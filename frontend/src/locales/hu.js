@@ -1877,6 +1877,7 @@ export default {
   'Play even on silent': 'Némítva is szóljon',
   'Vibrate on silent too': 'Némítva is rezegjen',
   'Flash the screen': 'Villogjon a képernyő',
+  'Keep reminding me': 'Folyamatos emlékeztető',
   'Version': 'Verzió',
   'Source code': 'Forráskód',
   '{0} rest': '{0} pihenő',

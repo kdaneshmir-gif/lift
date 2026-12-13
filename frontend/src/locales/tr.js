@@ -1877,6 +1877,7 @@ export default {
   'Play even on silent': 'Sessizdeyken de çal',
   'Vibrate on silent too': 'Sessizdeyken de titreş',
   'Flash the screen': 'Ekranı yakıp söndür',
+  'Keep reminding me': 'Hatırlatmaya devam et',
   'Version': 'Sürüm',
   'Source code': 'Kaynak kodu',
   '{0} rest': '{0} dinlenme',

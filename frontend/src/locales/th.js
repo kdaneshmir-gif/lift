@@ -1885,6 +1885,7 @@ export default {
   'Play even on silent': 'เล่นแม้อยู่ในโหมดเงียบ',
   'Vibrate on silent too': 'สั่นแม้อยู่ในโหมดเงียบ',
   'Flash the screen': 'กะพริบหน้าจอ',
+  'Keep reminding me': 'เตือนต่อเนื่อง',
   'Version': 'เวอร์ชัน',
   'Source code': 'ซอร์สโค้ด',
   '{0} rest': 'พัก {0}',

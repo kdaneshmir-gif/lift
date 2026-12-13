@@ -1897,6 +1897,7 @@ export default {
   'Play even on silent': 'Auch im Lautlos-Modus',
   'Vibrate on silent too': 'Auch lautlos vibrieren',
   'Flash the screen': 'Bildschirm blinken lassen',
+  'Keep reminding me': 'Weiter erinnern',
   'Version': 'Version',
   'Source code': 'Quellcode',
   '{0} rest': '{0} Pause',

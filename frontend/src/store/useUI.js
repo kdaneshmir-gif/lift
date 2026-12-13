@@ -154,6 +154,26 @@ const ownerDone = wk => !wk?.owner ? null : (elapsed, { abandoned = false } = {}
     st.at = Date.now()
   }, true)
 }
+// Settings → "Keep reminding me" (S.restNag): once a rest has run out on screen, the end sound
+// is played again every NAG_EVERY_MS until the rest is dismissed or the next set is logged (both
+// clear the timer), or NAG_MAX times. On iPhone each repeat goes through the native cue, which
+// lowers the music for the moment it sounds. Never while the page is hidden: a frozen WebView
+// cannot keep time, and the notification is what rings then.
+export const NAG_EVERY_MS = 8000
+export const NAG_MAX = 8
+let nagInt = null
+const stopNag = () => { if (nagInt) clearInterval(nagInt); nagInt = null }
+const startNag = get => {
+  stopNag()
+  let n = 0
+  nagInt = setInterval(() => {
+    const tm = get().timer
+    const { S: st } = useStore.getState()
+    if (!tm?.ready || document.hidden || !st.sound || !st.restNag || ++n > NAG_MAX) { stopNag(); return }
+    chime(st.sound, restSoundOf(st))
+    alertBuzz([200, 100, 200])
+  }, NAG_EVERY_MS)
+}
 const stopRestTicking = () => {
   if (timerInt) clearInterval(timerInt); timerInt = null
   if (timerTick) document.removeEventListener('visibilitychange', timerTick); timerTick = null
@@ -196,6 +216,7 @@ const runRest = (set, get) => {
       cancelPushRestTimer()
       stopRestTicking()
       set({ timer: { ...tm, left: 0, ready: true } })
+      if (seenLive && snd && st.restNag) startNag(get)
       return
     }
     if (left <= 3) beep(snd, 660, 0.1)
@@ -364,6 +385,7 @@ export const useUI = create((set, get) => ({
   },
   stopRest() {
     stopRestTicking()
+    stopNag()
     // Skip, Dismiss, a rest replacing this one and "rest off" all take the native alarm and
     // its notifications down with it, or the alert fires after the user already moved on.
     disarmRestAlert()

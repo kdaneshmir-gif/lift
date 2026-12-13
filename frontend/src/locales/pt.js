@@ -1877,6 +1877,7 @@ export default {
   'Play even on silent': 'Tocar mesmo em silêncio',
   'Vibrate on silent too': 'Vibrar também em silêncio',
   'Flash the screen': 'Piscar o ecrã',
+  'Keep reminding me': 'Continuar a lembrar-me',
   'Version': 'Versão',
   'Source code': 'Código-fonte',
   '{0} rest': '{0} de descanso',

@@ -1877,6 +1877,7 @@ export default {
   'Play even on silent': 'Graj też przy wyciszeniu',
   'Vibrate on silent too': 'Wibruj też przy wyciszeniu',
   'Flash the screen': 'Mignij ekranem',
+  'Keep reminding me': 'Przypominaj dalej',
   'Version': 'Wersja',
   'Source code': 'Kod źródłowy',
   '{0} rest': '{0} przerwy',

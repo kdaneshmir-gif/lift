@@ -1877,6 +1877,7 @@ export default {
   'Play even on silent': 'साइलेंट पर भी बजाएँ',
   'Vibrate on silent too': 'साइलेंट पर भी कंपन',
   'Flash the screen': 'स्क्रीन चमकाएँ',
+  'Keep reminding me': 'बार-बार याद दिलाएं',
   'Version': 'संस्करण',
   'Source code': 'सोर्स कोड',
   '{0} rest': '{0} आराम',

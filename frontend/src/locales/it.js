@@ -1877,6 +1877,7 @@ export default {
   'Play even on silent': 'Suona anche in silenzioso',
   'Vibrate on silent too': 'Vibra anche in silenzioso',
   'Flash the screen': 'Fai lampeggiare lo schermo',
+  'Keep reminding me': 'Continua a ricordarmelo',
   'Version': 'Versione',
   'Source code': 'Codice sorgente',
   '{0} rest': '{0} di recupero',

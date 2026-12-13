@@ -1871,6 +1871,7 @@ export default {
   'Play even on silent': 'Грати і в беззвучному режимі',
   'Vibrate on silent too': 'Вібрувати і в беззвучному режимі',
   'Flash the screen': 'Блимати екраном',
+  'Keep reminding me': 'Нагадувати далі',
   'Version': 'Версія',
   'Source code': 'Вихідний код',
   '{0} rest': 'відпочинок {0}',

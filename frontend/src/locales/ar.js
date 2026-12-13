@@ -1929,6 +1929,7 @@ export default {
   'Play even on silent': 'التشغيل حتى في الوضع الصامت',
   'Vibrate on silent too': 'الاهتزاز في الوضع الصامت أيضًا',
   'Flash the screen': 'وميض الشاشة',
+  'Keep reminding me': 'ذكّرني باستمرار',
   'Version': 'الإصدار',
   'Source code': 'الشيفرة المصدرية',
   '{0} rest': 'راحة {0}',

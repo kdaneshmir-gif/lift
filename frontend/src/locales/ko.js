@@ -1877,6 +1877,7 @@ export default {
   'Play even on silent': '무음 모드에서도 재생',
   'Vibrate on silent too': '무음 모드에서도 진동',
   'Flash the screen': '화면 깜빡이기',
+  'Keep reminding me': '계속 알려주기',
   'Version': '버전',
   'Source code': '소스 코드',
   '{0} rest': '휴식 {0}',

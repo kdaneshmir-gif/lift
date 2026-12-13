@@ -1881,6 +1881,7 @@ export default {
   'Play even on silent': 'Играть и в беззвучном режиме',
   'Vibrate on silent too': 'Вибрировать и в беззвучном режиме',
   'Flash the screen': 'Мигать экраном',
+  'Keep reminding me': 'Продолжать напоминать',
   'Version': 'Версия',
   'Source code': 'Исходный код',
   '{0} rest': 'отдых {0}',

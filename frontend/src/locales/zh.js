@@ -1877,6 +1877,7 @@ export default {
   'Play even on silent': '静音时也播放',
   'Vibrate on silent too': '静音时也振动',
   'Flash the screen': '闪烁屏幕',
+  'Keep reminding me': '持续提醒我',
   'Version': '版本',
   'Source code': '源代码',
   '{0} rest': '休息 {0}',

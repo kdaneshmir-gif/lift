@@ -1867,6 +1867,7 @@ export default {
   'Play even on silent': '靜音時也播放',
   'Vibrate on silent too': '靜音時也震動',
   'Flash the screen': '閃爍螢幕',
+  'Keep reminding me': '持續提醒我',
   'Version': '版本',
   'Source code': '原始碼',
   '{0} rest': '休息 {0}',
