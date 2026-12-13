@@ -7,11 +7,19 @@ import { t } from '../lib/i18n.js'
 import { canRenderFmt } from '../lib/qr.js'
 import { scanCode, importCodeFromImage } from '../lib/scan.js'
 import { MOBILE } from '../lib/mobile.js'
+import { cleanUrl } from '../lib/media-refs.js'
+import { openExternal } from '../components/CustomMedia.jsx'
 import Icon from '../components/Icon.jsx'
 import QrCanvas from '../components/QrCanvas.jsx'
 import CameraScan from '../components/CameraScan.jsx'
-import { Button, TextField } from '../components/ui.jsx'
+import { Button, Segmented, TextField } from '../components/ui.jsx'
 import { confirmSheet } from '../sheets.jsx'
+
+// A card is either a QR code (the default, and every card from before this field) or, with
+// kind 'link', a link that opens the gym's own membership app: an App Store or website link,
+// http(s) only (lib/media-refs.js cleanUrl). Nothing is stored for a link card but the address.
+export const isLinkCard = card => card?.kind === 'link'
+export const linkHost = url => { try { return new URL(url).hostname.replace(/^www\./, '') } catch { return '' } }
 
 // Move the card at `from` to sit at index `to`, returning a new array (the input is left alone).
 // Backs the on-card ◀ ▶ reorder buttons. Out-of-range or no-op moves return an unchanged copy
@@ -126,13 +134,28 @@ function CardFace({ card, index, count }) {
       <div className="ci-label">{card.label}</div>
       <button className="iconbtn ci-card-btn" style={{ color: 'var(--red)' }} onClick={remove} aria-label={t('Remove')}><Icon name="trash" /></button>
     </div>
-    <div className="ci-qr-plate"><QrCanvas value={card.value} size={230} /></div>
-    <div className="ci-value">{card.value}</div>
+    {isLinkCard(card)
+      ? <LinkFace card={card} />
+      : <>
+        <div className="ci-qr-plate"><QrCanvas value={card.value} size={230} /></div>
+        <div className="ci-value">{card.value}</div>
+      </>}
     {count > 1 && <div className="ci-reorder">
       <button className="iconbtn ci-card-btn" onClick={() => move(index - 1)} disabled={index === 0} aria-label={t('Move left')}><Icon name="chevronLeft" /></button>
       <span className="ci-pos">{index + 1} / {count}</span>
       <button className="iconbtn ci-card-btn" onClick={() => move(index + 1)} disabled={index === count - 1} aria-label={t('Move right')}><Icon name="chevronRight" /></button>
     </div>}
+  </div>
+}
+
+// A link card's face: one big button that opens the gym's app (or its page), and the address
+// underneath so you can tell which one it is. Sanitised again at render: a backup or a synced
+// profile can bring any string in.
+function LinkFace({ card }) {
+  const url = cleanUrl(card.url)
+  return <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'stretch', padding: '24px 0' }}>
+    <Button variant="primary" icon="link" disabled={!url} onClick={() => openExternal(url)}>{t('Open gym app')}</Button>
+    <div className="ci-value">{url ? linkHost(url) : t('This link is not valid. Edit the card to fix it.')}</div>
   </div>
 }
 
@@ -156,13 +179,17 @@ function CardSheet({ close, card }) {
   const editing = !!card
   const [label, setLabel] = useState(card?.label || '')
   const [value, setValue] = useState(card?.value || '')
+  const [kind, setKind] = useState(isLinkCard(card) ? 'link' : 'qr')
+  const [url, setUrl] = useState(card?.url || '')
   const [busy, setBusy] = useState(false)
   const fileRef = useRef(null)
   const toast = useUI(s => s.toast)
 
   const commit = () => {
     const trimmed = value.trim()
-    if (!trimmed) { toast(t('Scan or import a code first')); return }
+    const link = kind === 'link' ? cleanUrl(url) : null
+    if (kind === 'link' && !link) { toast(t('Enter a link to your gym’s app or website')); return }
+    if (kind === 'qr' && !trimmed) { toast(t('Scan or import a code first')); return }
     const update = useStore.getState().update
     if (editing) {
       // The card can be removed on another device while this sheet is open. Checking inside the
@@ -177,14 +204,17 @@ function CardSheet({ close, card }) {
         const c = (s.gymCards || []).find(x => x.id === card.id)
         if (!c) return
         c.label = label.trim() || t('Gym card')
-        c.value = trimmed
+        if (kind === 'link') c.url = link
+        else c.value = trimmed
       })
       toast(t('Card updated'))
     } else {
       update(s => {
         if (!Array.isArray(s.gymCards)) s.gymCards = []
         const id = uid()
-        s.gymCards.push({ id, label: label.trim() || t('Gym card'), value: trimmed, fmt: 'qrcode' })
+        s.gymCards.push(kind === 'link'
+          ? { id, label: label.trim() || t('Gym card'), kind: 'link', url: link }
+          : { id, label: label.trim() || t('Gym card'), value: trimmed, fmt: 'qrcode' })
         s.lastGymCardId = id
       })
       toast(t('Card added'))
@@ -234,19 +264,31 @@ function CardSheet({ close, card }) {
 
   return <>
     <h3>{editing ? t('Edit card') : t('Add a card')}</h3>
-    <div className="muted small" style={{ marginBottom: 14 }}>{t('Scan it with the camera or import a photo.')}</div>
+    {!editing && <div style={{ marginBottom: 14 }}><Segmented
+      options={[{ value: 'qr', label: t('QR code') }, { value: 'link', label: t('App link') }]}
+      value={kind} onChange={setKind} /></div>}
+    <div className="muted small" style={{ marginBottom: 14 }}>
+      {kind === 'link'
+        ? t('Paste the link to your gym’s membership app or its page. It opens from here with one tap.')
+        : t('Scan it with the camera or import a photo.')}
+    </div>
 
-    <div className="row" style={{ gap: 8, marginBottom: 16 }}>
+    {kind === 'qr' && <div className="row" style={{ gap: 8, marginBottom: 16 }}>
       <Button variant="tinted" icon="camera" onClick={doScan} disabled={busy}>{editing ? t('Re-scan') : t('Scan')}</Button>
       <Button variant="tinted" icon="image" onClick={() => fileRef.current?.click()} disabled={busy}>{t('Import photo')}</Button>
-    </div>
+    </div>}
 
     <label className="sect-t">{t('Label')}</label>
     <TextField value={label} onChange={e => setLabel(e.target.value)} placeholder={t('e.g. FitZone downtown')} style={{ marginBottom: 16 }} />
 
-    {value.trim() && <div className="ci-qr-plate" style={{ alignSelf: 'center', marginBottom: 16 }}><QrCanvas value={value.trim()} size={150} /></div>}
+    {kind === 'link' && <>
+      <label className="sect-t">{t('Link')}</label>
+      <TextField value={url} onChange={e => setUrl(e.target.value)} placeholder="https://apps.apple.com/…" inputMode="url" autoCapitalize="none" autoCorrect="off" style={{ marginBottom: 16 }} />
+    </>}
 
-    <Button variant="primary" onClick={commit} disabled={busy || !value.trim()}>{editing ? t('Save card') : t('Save card')}</Button>
+    {kind === 'qr' && value.trim() && <div className="ci-qr-plate" style={{ alignSelf: 'center', marginBottom: 16 }}><QrCanvas value={value.trim()} size={150} /></div>}
+
+    <Button variant="primary" onClick={commit} disabled={busy || (kind === 'link' ? !url.trim() : !value.trim())}>{editing ? t('Save card') : t('Save card')}</Button>
 
     <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} />
   </>
