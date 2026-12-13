@@ -445,6 +445,7 @@ export default {
   'Light': 'Világos',
   'System': 'Rendszer',
   'Accent color': 'Kiemelő szín',
+  'Background color': 'Háttérszín',
   'General': 'Általános',
   'Keep screen awake': 'Képernyő ébren tartása',
   'The screen stays on while a workout is running, so you don’t have to unlock your phone between sets.': 'A képernyő edzés közben bekapcsolva marad, így sorozatok között nem kell feloldanod a telefonod.',

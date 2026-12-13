@@ -33,6 +33,7 @@ import { getMediaStatus, subscribeMediaStatus, pendingRefCount } from '../lib/me
 import { limitsFrom, fmtMB, MB } from '../lib/media-limits.js'
 import { setRestAccent } from '../lib/rest-alert.js'
 import { LIFT, APP_NAME } from '../lib/lift.js'
+import { BG_IDS, BACKGROUNDS, bgKey, bgPage } from '../lib/background.js'
 import { CUSTOM, accentKey, adjustedIn, applyAccent, cleanHex, inkOn, isGrey } from '../lib/accent.js'
 import { checkForUpdate, downloadAndInstall } from '../lib/update.js'
 import { forgetCoach } from '../lib/coach-api.js'
@@ -735,6 +736,19 @@ export default function Settings({ page = null, find = null, via = null }) {
             onChange={v => update(s => { s.theme = v })}
           />
         </Row>
+        {/* The page colour behind everything (lib/background.js), in either theme. */}
+        <div className="lrow" style={{ flexWrap: 'wrap', rowGap: 12, paddingBottom: 14 }}>
+          <span className="lrow-i" style={{ '--tint': 'var(--teal)' }}><Icon name="palette" /></span>
+          <span className="lrow-m"><span className="lrow-t">{t('Background color')}</span><span className="lrow-s">{t(BACKGROUNDS[bgKey(S)].label)}</span></span>
+          <div className="swatches" style={{ flexBasis: '100%', paddingInlineStart: 41 }}>
+            {BG_IDS.map(k => (
+              <button key={k} className={'swatch' + (bgKey(S) === k ? ' on' : '')}
+                style={{ background: bgPage(k, document.documentElement.dataset.theme), boxShadow: 'inset 0 0 0 1px var(--label-4)' }}
+                onClick={() => update(s => { s.bgColor = k })}
+                aria-label={t(BACKGROUNDS[k].label)} />
+            ))}
+          </div>
+        </div>
         {/* LIFT is monochrome (lib/lift.js): no accent to choose. */}
         {!LIFT && <div className="lrow" style={{ flexWrap: 'wrap', rowGap: 12, paddingBottom: 14 }}>
           <span className="lrow-i" style={{ '--tint': 'var(--purple)' }}><Icon name="palette" /></span>

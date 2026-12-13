@@ -439,6 +439,7 @@ export default {
   'Light': 'लाइट',
   'System': 'सिस्टम',
   'Accent color': 'एक्सेंट रंग',
+  'Background color': 'पृष्ठभूमि का रंग',
   'General': 'सामान्य',
   'Keep screen awake': 'स्क्रीन चालू रखें',
   'The screen stays on while a workout is running, so you don’t have to unlock your phone between sets.': 'वर्कआउट चलने के दौरान स्क्रीन चालू रहती है, ताकि सेट के बीच फ़ोन अनलॉक न करना पड़े।',

@@ -439,6 +439,7 @@ export default {
   'Light': 'Jasny',
   'System': 'System',
   'Accent color': 'Kolor akcentu',
+  'Background color': 'Kolor tła',
   'General': 'Ogólne',
   'Keep screen awake': 'Nie wygaszaj ekranu',
   'The screen stays on while a workout is running, so you don’t have to unlock your phone between sets.': 'Ekran pozostaje włączony w trakcie treningu, więc nie musisz odblokowywać telefonu między seriami.',

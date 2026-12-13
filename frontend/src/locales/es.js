@@ -439,6 +439,7 @@ export default {
   'Light': 'Claro',
   'System': 'Sistema',
   'Accent color': 'Color de acento',
+  'Background color': 'Color de fondo',
   'General': 'General',
   'Keep screen awake': 'Mantener la pantalla encendida',
   'The screen stays on while a workout is running, so you don’t have to unlock your phone between sets.': 'La pantalla se mantiene encendida mientras hay un entrenamiento en curso, así no tienes que desbloquear el móvil entre series.',

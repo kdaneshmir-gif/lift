@@ -445,6 +445,7 @@ export default {
   'Light': 'สว่าง',
   'System': 'ระบบ',
   'Accent color': 'สีเน้น',
+  'Background color': 'สีพื้นหลัง',
   'General': 'ทั่วไป',
   'Keep screen awake': 'ไม่ให้จอปิด',
   'The screen stays on while a workout is running, so you don’t have to unlock your phone between sets.': 'จอจะไม่ปิดขณะออกกำลังกาย จะได้ไม่ต้องปลดล็อกโทรศัพท์ระหว่างเซ็ต',

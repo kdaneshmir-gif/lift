@@ -289,6 +289,7 @@ export default {
   'Light': 'Світла',
   'System': 'Системна',
   'Accent color': 'Акцентний колір',
+  'Background color': 'Колір фону',
   'General': 'Основне',
   'Keep screen awake': 'Не гасити екран',
   'The screen stays on while a workout is running, so you don’t have to unlock your phone between sets.': 'Екран не гасне, поки триває тренування, тож не треба розблоковувати телефон між підходами.',

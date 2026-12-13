@@ -454,6 +454,7 @@ export default {
   'Light': 'Hell',
   'System': 'System',
   'Accent color': 'Akzentfarbe',
+  'Background color': 'Hintergrundfarbe',
   'General': 'Allgemein',
   'Keep screen awake': 'Bildschirm anlassen',
   'The screen stays on while a workout is running, so you don’t have to unlock your phone between sets.': 'Der Bildschirm bleibt an, solange ein Workout läuft. So musst du zwischen den Sätzen nicht entsperren.',

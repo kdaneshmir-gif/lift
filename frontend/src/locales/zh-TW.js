@@ -435,6 +435,7 @@ export default {
   'Light': '淺色模式',
   'System': '跟隨系統',
   'Accent color': '強調色',
+  'Background color': '背景顏色',
   'General': '一般',
   'Keep screen awake': '保持螢幕恆亮',
   'The screen stays on while a workout is running, so you don’t have to unlock your phone between sets.': '訓練進行期間螢幕保持開啟，組間休息時無需頻繁解鎖手機。',

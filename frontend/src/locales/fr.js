@@ -439,6 +439,7 @@ export default {
   'Light': 'Clair',
   'System': 'Système',
   'Accent color': "Couleur d'accent",
+  'Background color': "Couleur d'arrière-plan",
   'General': 'Général',
   'Keep screen awake': 'Garder l’écran allumé',
   'The screen stays on while a workout is running, so you don’t have to unlock your phone between sets.': 'L’écran reste allumé tant qu’une séance est en cours, pas besoin de déverrouiller ton téléphone entre les séries.',

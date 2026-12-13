@@ -468,6 +468,7 @@ export default {
   'Light': 'লাইট',
   'System': 'সিস্টেম',
   'Accent color': 'অ্যাকসেন্ট রং',
+  'Background color': 'ব্যাকগ্রাউন্ডের রং',
   'General': 'সাধারণ',
   'Keep screen awake': 'স্ক্রিন চালু রাখুন',
   'The screen stays on while a workout is running, so you don’t have to unlock your phone between sets.': 'ওয়ার্কআউট চলাকালীন স্ক্রিন চালু থাকে, তাই সেটের মাঝে ফোন আনলক করতে হয় না।',
