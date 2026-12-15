@@ -31,6 +31,7 @@ const mocks = vi.hoisted(() => ({
   confirmSheet: vi.fn(),
   scanCode: vi.fn(),
   importCodeFromImage: vi.fn(),
+  openExternal: vi.fn(),
 }))
 
 const update = vi.fn((mut, push = true) => {
@@ -61,6 +62,7 @@ vi.mock('../lib/scan.js', () => ({
   scanCode: (...a) => mocks.scanCode(...a),
   importCodeFromImage: (...a) => mocks.importCodeFromImage(...a),
 }))
+vi.mock('../components/CustomMedia.jsx', () => ({ openExternal: (...a) => mocks.openExternal(...a) }))
 vi.mock('../lib/mobile.js', () => ({ get MOBILE() { return mocks.MOBILE } }))
 // The browser camera sheet is a device surface; capture its props so a test can answer as the
 // camera would. It renders nothing.
@@ -84,7 +86,7 @@ beforeEach(() => {
   mocks.sheets.length = 0
   mocks.camera = null
   mocks.toast.mockClear(); mocks.nav.mockClear(); mocks.confirmSheet.mockClear()
-  mocks.scanCode.mockReset(); mocks.importCodeFromImage.mockReset()
+  mocks.scanCode.mockReset(); mocks.importCodeFromImage.mockReset(); mocks.openExternal.mockReset()
   update.mockClear()
   host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host)
   sheetHost = document.createElement('div'); document.body.appendChild(sheetHost); sheetRoot = createRoot(sheetHost)
@@ -601,5 +603,65 @@ describe('CheckIn — the sheet openers', () => {
     expect(sheetHost.querySelector('h3').textContent).toBe('Edit card')
     expect(labelField().value).toBe('Zenith')
     expect(sheetHost.querySelector('[data-qr]').getAttribute('data-qr')).toBe('Z-1')
+  })
+})
+
+
+describe('CheckIn — a card can be a link to the gym’s own app', () => {
+  it('a link card shows an Open button, no QR, and opens its address when tapped', async () => {
+    mocks.S = { gymCards: [{ id: 'l1', label: 'FitZone app', kind: 'link', url: 'https://www.fitzone.example/app' }, card('a')], lastGymCardId: 'l1' }
+    mount()
+    const [linkFace, qrFace] = faces()
+    expect(linkFace.querySelector('[data-qr]')).toBeNull()
+    expect(linkFace.textContent).toContain('fitzone.example')
+    expect(qrFace.querySelector('[data-qr]')?.dataset.qr).toBe('code-a')
+    const open = [...linkFace.querySelectorAll('button')].find(b => b.textContent === 'Open gym app')
+    await tap(open)
+    expect(mocks.openExternal).toHaveBeenCalledWith('https://www.fitzone.example/app')
+  })
+
+  it('a stored address that is not http(s) cannot be opened', () => {
+    mocks.S = { gymCards: [{ id: 'l1', label: 'Bad', kind: 'link', url: 'javascript:alert(1)' }], lastGymCardId: 'l1' }
+    mount()
+    const open = [...host.querySelectorAll('button')].find(b => b.textContent === 'Open gym app')
+    expect(open.disabled).toBe(true)
+    expect(host.textContent).toContain('not valid')
+  })
+
+  it('adds a link card from the sheet: address cleaned, no code stored, remembered as the last card', async () => {
+    mount()
+    await tap(host.querySelector('.ci-add'))
+    const { close } = await openSheet()
+    await tap(sheetBtn('App link'))
+    expect(sheetBtn('Scan')).toBeUndefined()
+    typeInto(labelField(), 'My gym')
+    typeInto(sheetHost.querySelectorAll('input.field')[1], 'fitzone.example/join')
+    await tap(sheetBtn('Save card'))
+    expect(mocks.S.gymCards).toHaveLength(1)
+    expect(mocks.S.gymCards[0]).toMatchObject({ label: 'My gym', kind: 'link', url: 'https://fitzone.example/join' })
+    expect(mocks.S.gymCards[0].value).toBeUndefined()
+    expect(mocks.S.lastGymCardId).toBe(mocks.S.gymCards[0].id)
+    expect(close).toHaveBeenCalled()
+  })
+
+  it('refuses an address that is not a web link, and saves nothing', async () => {
+    mount()
+    await tap(host.querySelector('.ci-add'))
+    await openSheet()
+    await tap(sheetBtn('App link'))
+    typeInto(sheetHost.querySelectorAll('input.field')[1], 'javascript:alert(1)')
+    await tap(sheetBtn('Save card'))
+    expect(mocks.S.gymCards).toEqual([])
+    expect(mocks.toast).toHaveBeenCalledWith(expect.stringContaining('link'))
+  })
+
+  it('editing a link card changes its address and keeps it a link', async () => {
+    mocks.S = { gymCards: [{ id: 'l1', label: 'Gym', kind: 'link', url: 'https://a.example/x' }], lastGymCardId: 'l1' }
+    openEditCard(mocks.S.gymCards[0])
+    await openSheet()
+    expect(sheetBtn('QR code')).toBeUndefined()
+    typeInto(sheetHost.querySelectorAll('input.field')[1], 'https://b.example/y')
+    await tap(sheetBtn('Save card'))
+    expect(mocks.S.gymCards[0]).toMatchObject({ kind: 'link', url: 'https://b.example/y' })
   })
 })

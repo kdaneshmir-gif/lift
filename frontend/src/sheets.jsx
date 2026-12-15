@@ -2680,7 +2680,9 @@ export const workoutDetailSheet = w => ui().openSheet(close => <WorkoutDetail w=
 /* ============================ calendar ============================ */
 function Calendar({ start, close }) {
   const st = useStore(s => s.S)
-  const [cur, setCur] = useState(() => { const d = start ? new Date(start) : new Date(); d.setDate(1); return d })
+  const [cur, setCur] = useState(() => { // A bare YYYY-MM-DD is UTC to Date(), which lands on the previous month's last day west of UTC.
+    const iso = typeof start === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(start)
+    const d = start ? (iso ? new Date(start + 'T12:00:00') : new Date(start)) : new Date(); d.setDate(1); return d })
   const y = cur.getFullYear(), mo = cur.getMonth()
   const byDay = {}
   st.workouts.forEach(w => {

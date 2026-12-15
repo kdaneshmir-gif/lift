@@ -116,3 +116,57 @@ describe('pausing the rest timer', () => {
     expect(done).toHaveBeenCalledExactlyOnceWith(30, { chimed: true })
   })
 })
+
+describe('Keep reminding me (restNag)', () => {
+  let original
+  beforeEach(() => {
+    vi.useFakeTimers()
+    original = { S: useStore.getState().S, user: useStore.getState().user }
+    useStore.setState({ S: { ...original.S, sound: true, restNag: true }, user: null })
+    useUI.setState({ timer: null, work: null, toastMsg: '' })
+    chime.mockClear()
+  })
+  afterEach(() => {
+    useUI.getState().stopRest()
+    useStore.setState(original)
+    vi.useRealTimers()
+  })
+
+  it('repeats the end sound every few seconds until the rest is dismissed', () => {
+    useUI.getState().startRest(10, 0)
+    vi.advanceTimersByTime(10000)
+    expect(useUI.getState().timer.ready).toBe(true)
+    expect(chime).toHaveBeenCalledTimes(1)
+    vi.advanceTimersByTime(8000)
+    expect(chime).toHaveBeenCalledTimes(2)
+    vi.advanceTimersByTime(8000)
+    expect(chime).toHaveBeenCalledTimes(3)
+    useUI.getState().stopRest()
+    vi.advanceTimersByTime(60000)
+    expect(chime).toHaveBeenCalledTimes(3)
+  })
+
+  it('gives up after NAG_MAX repeats', async () => {
+    const { NAG_MAX, NAG_EVERY_MS } = await import('./useUI.js')
+    useUI.getState().startRest(5, 0)
+    vi.advanceTimersByTime(5000)
+    vi.advanceTimersByTime(NAG_EVERY_MS * (NAG_MAX + 5))
+    expect(chime).toHaveBeenCalledTimes(1 + NAG_MAX)
+  })
+
+  it('a new rest started by logging the next set silences the old one', () => {
+    useUI.getState().startRest(5, 0)
+    vi.advanceTimersByTime(5000)
+    chime.mockClear()
+    useUI.getState().startRest(30, 0)
+    vi.advanceTimersByTime(20000)
+    expect(chime).not.toHaveBeenCalled()
+  })
+
+  it('does nothing when the setting is off', () => {
+    useStore.setState({ S: { ...useStore.getState().S, restNag: false } })
+    useUI.getState().startRest(5, 0)
+    vi.advanceTimersByTime(5000 + 60000)
+    expect(chime).toHaveBeenCalledTimes(1)
+  })
+})
